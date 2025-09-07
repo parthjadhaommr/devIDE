@@ -1,7 +1,152 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-blue-1000: #2a8af6;
-  --color-purple-1000: #a853ba;
-  --color-red-1000: #e92a67;
+/* Developer-themed SaaS Design System - Dark coding aesthetic with neon accents */
+
+@layer base {
+  :root {
+    /* Dark terminal background */
+    --background: 222 47% 7%;
+    --foreground: 176 100% 85%;
+
+    /* Terminal window colors */
+    --card: 220 39% 11%;
+    --card-foreground: 176 100% 85%;
+
+    --popover: 220 39% 11%;
+    --popover-foreground: 176 100% 85%;
+
+    /* Neon coding accent colors */
+    --primary: 176 100% 44%;
+    --primary-foreground: 222 47% 7%;
+
+    --secondary: 220 39% 18%;
+    --secondary-foreground: 176 100% 85%;
+
+    --muted: 220 39% 15%;
+    --muted-foreground: 220 9% 55%;
+
+    --accent: 186 100% 50%;
+    --accent-foreground: 222 47% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Terminal borders */
+    --border: 220 39% 18%;
+    --input: 220 39% 18%;
+    --ring: 176 100% 44%;
+
+    --radius: 0.375rem;
+
+    /* Custom coding colors */
+    --terminal-green: 127 100% 50%;
+    --neon-cyan: 186 100% 50%;
+    --neon-blue: 217 91% 60%;
+    --code-yellow: 54 100% 68%;
+    --error-red: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(220 39% 11%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(220 39% 13%) 100%);
+    --gradient-glow: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), hsl(var(--primary) / 0.15), transparent 40%);
+
+    /* Glows and effects */
+    --glow-primary: 0 0 20px hsl(var(--primary) / 0.5);
+    --glow-accent: 0 0 20px hsl(var(--accent) / 0.5);
+    --shadow-terminal: 0 4px 20px hsl(var(--background) / 0.8);
+
+    /* Typography */
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+
+  /* Terminal window styling */
+  .terminal-window {
+    @apply bg-card border border-border rounded-lg;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-terminal);
+  }
+
+  /* Glowing effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  /* Typing cursor animation */
+  .typing-cursor::after {
+    content: '_';
+    @apply text-primary;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Code syntax highlighting colors */
+  .syntax-keyword {
+    @apply text-primary;
+  }
+
+  .syntax-string {
+    @apply text-[hsl(var(--terminal-green))];
+  }
+
+  .syntax-number {
+    @apply text-[hsl(var(--code-yellow))];
+  }
+
+  .syntax-comment {
+    @apply text-muted-foreground;
+  }
+
+  /* Hover animations */
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--glow-primary);
+    transform: translateY(-2px);
+  }
+
+  /* Interactive terminal prompt */
+  .terminal-prompt::before {
+    content: '> ';
+    @apply text-primary font-mono;
+  }
 }
